@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLAZE CUP — Free Fire Squad Tournament 2025</title>
+<meta property="og:title" content="BLAZE CUP — Free Fire Squad Tournament 2025">
+<meta property="og:description" content="Register your squad for the biggest Free Fire Tournament. 4 vs 4 Battle Royale. Free Entry!">
+<meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #FF4500; --fire-bright: #FF6B1A; --gold: #FFB800;
+    --dark: #050505; --dark2: #0D0D0D; --dark3: #151515; --dark4: #1C1C1C;
+    --gray: #888; --light: #F0F0F0; --white: #FFFFFF;
+    --danger: #FF1744; --success: #00E676;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--dark); color:var(--light); font-family:'Rajdhani',sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; cursor:crosshair; }
+  body::before { content:''; position:fixed; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px); pointer-events:none; z-index:9999; }
+
+  /* NAVBAR */
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; padding:16px 5%; display:flex; align-items:center; justify-content:space-between; background:rgba(5,5,5,0.95); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,69,0,0.3); }
+  .logo { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:4px; color:var(--fire); text-shadow:0 0 20px rgba(255,69,0,0.5); }
+  .logo span { color:var(--white); }
+  nav ul { list-style:none; display:flex; gap:32px; }
+  nav ul a { color:var(--gray); text-decoration:none; font-size:0.9rem; letter-spacing:2px; text-transform:uppercase; font-weight:600; transition:color 0.2s; }
+  nav ul a:hover { color:var(--fire); }
+  .nav-cta { background:var(--fire) !important; color:var(--white) !important; padding:8px 20px; border-radius:2px; }
+  .nav-toggle { display:none; background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer; }
+
+  /* HERO */
+  .hero { min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%,rgba(255,69,0,0.15) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(255,45,0,0.1) 0%,transparent 50%),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&q=80') center/cover; filter:brightness(0.3); }
+  .hero-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 0%,rgba(5,5,5,0.5) 70%,var(--dark) 100%); }
+  .grid-overlay { position:absolute; inset:0; background-image:linear-gradient(rgba(255,69,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,69,0,0.05) 1px,transparent 1px); background-size:60px 60px; animation:gridMove 20s linear infinite; }
+  @keyframes gridMove { 0%{transform:perspective(500px) rotateX(30deg) translateY(0)} 100%{transform:perspective(500px) rotateX(30deg) translateY(60px)} }
+  .hero-content { position:relative; z-index:2; text-align:center; padding:0 20px; max-width:900px; animation:heroFadeIn 1s ease-out; }
+  @keyframes heroFadeIn { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-badge { display:inline-block; background:rgba(255,69,0,0.15); border:1px solid rgba(255,69,0,0.5); padding:6px 20px; border-radius:2px; font-size:0.8rem; letter-spacing:4px; text-transform:uppercase; color:var(--fire-bright); margin-bottom:24px; animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,69,0,0.3)} 50%{box-shadow:0 0 0 8px rgba(255,69,0,0)} }
+  .hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(4rem,12vw,10rem); line-height:0.9; letter-spacing:6px; color:var(--white); text-shadow:0 0 40px rgba(255,69,0,0.6),0 0 80px rgba(255,69,0,0.3); }
+  .hero h1 .fire-text { color:var(--fire); display:block; }
+  .hero-sub { font-family:'Orbitron',sans-serif; font-size:clamp(0.9rem,2vw,1.2rem); letter-spacing:8px; color:var(--gray); margin:20px 0 40px; text-transform:uppercase; }
+  .hero-buttons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { display:inline-block; background:var(--fire); color:white; padding:18px 50px; border-radius:2px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:3px; text-decoration:none; border:none; cursor:pointer; position:relative; overflow:hidden; transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 0 30px rgba(255,69,0,0.4); }
+  .btn-primary::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.2) 0%,transparent 60%); }
+  .btn-primary:hover { transform:translateY(-2px) scale(1.02); box-shadow:0 0 50px rgba(255,69,0,0.7); }
+  .btn-secondary { display:inline-block; border:1px solid rgba(255,255,255,0.2); color:white; padding:18px 40px; border-radius:2px; font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:3px; text-decoration:none; cursor:pointer; transition:all 0.2s; background:rgba(255,255,255,0.05); }
+  .btn-secondary:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,69,0,0.5); }
+
+  /* STATS — smaller text */
+  .stats-section { padding:60px 5%; display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:rgba(255,69,0,0.1); }
+  .stat-card { background:var(--dark); padding:36px 30px; text-align:center; transition:background 0.3s; }
+  .stat-card:hover { background:var(--dark3); }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--fire); line-height:1; letter-spacing:2px; }
+  .stat-label { font-size:0.8rem; letter-spacing:3px; color:var(--gray); text-transform:uppercase; margin-top:6px; }
+
+  /* TOURNAMENT INFO */
+  .info-section { padding:100px 5%; max-width:1200px; margin:0 auto; }
+  .section-header { text-align:center; margin-bottom:60px; }
+  .section-tag { font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:5px; color:var(--fire); text-transform:uppercase; display:block; margin-bottom:12px; }
+  .section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); letter-spacing:4px; color:var(--white); }
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+  .info-card { background:var(--dark3); border:1px solid rgba(255,255,255,0.07); border-radius:4px; padding:32px; position:relative; overflow:hidden; transition:border-color 0.3s,transform 0.3s; }
+  .info-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--fire); }
+  .info-card:hover { border-color:rgba(255,69,0,0.4); transform:translateY(-4px); }
+  .info-card-icon { font-size:2.5rem; margin-bottom:16px; }
+  .info-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:3px; margin-bottom:12px; color:var(--fire); }
+  .info-card p { color:var(--gray); font-size:0.95rem; line-height:1.8; }
+
+  /* REGISTRATION */
+  .register-section { padding:100px 5%; background:var(--dark2); border-top:1px solid rgba(255,69,0,0.15); }
+  .register-container { max-width:640px; margin:0 auto; }
+  .form-box { background:var(--dark3); border:1px solid rgba(255,69,0,0.2); border-radius:6px; padding:48px; position:relative; overflow:hidden; }
+  .form-box::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--fire),var(--gold),var(--fire)); background-size:200%; animation:shimmer 3s linear infinite; }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+  .form-group { margin-bottom:20px; }
+  .form-group label { display:block; font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--gray); margin-bottom:10px; }
+  .form-group input { width:100%; background:var(--dark); border:1px solid rgba(255,255,255,0.1); border-radius:3px; padding:14px 18px; color:var(--white); font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:600; transition:border-color 0.2s,box-shadow 0.2s; outline:none; }
+  .form-group input:focus { border-color:var(--fire); box-shadow:0 0 0 3px rgba(255,69,0,0.15); }
+  .form-group input::placeholder { color:rgba(255,255,255,0.2); }
+  .form-group input.error { border-color:var(--danger); }
+  .form-group input.success { border-color:var(--success); }
+  .field-error { color:var(--danger); font-size:0.78rem; margin-top:5px; display:none; }
+  .field-error.show { display:block; }
+
+  /* Player row — name + FF ID side by side */
+  .player-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .player-row .form-group { margin-bottom:0; }
+
+  /* Section divider inside form */
+  .form-divider { border:none; border-top:1px solid rgba(255,69,0,0.15); margin:28px 0; }
+  .form-section-label { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:3px; color:var(--fire); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .form-section-label span { background:var(--fire); color:white; font-size:0.75rem; padding:2px 8px; border-radius:2px; }
+
+  .submit-btn { width:100%; background:var(--fire); color:white; border:none; padding:20px; border-radius:3px; font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:4px; cursor:pointer; transition:all 0.2s; margin-top:12px; box-shadow:0 0 30px rgba(255,69,0,0.3); }
+  .submit-btn:hover:not(:disabled) { background:var(--fire-bright); box-shadow:0 0 50px rgba(255,69,0,0.6); transform:translateY(-1px); }
+  .submit-btn:disabled { opacity:0.6; cursor:not-allowed; }
+  .form-note { text-align:center; margin-top:16px; font-size:0.8rem; color:var(--gray); letter-spacing:1px; }
+
+  .entry-fee-box { background:rgba(255,184,0,0.05); border:1px solid rgba(255,184,0,0.2); border-radius:3px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+  .entry-fee-label { font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray); }
+  .entry-fee-amount { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--gold); letter-spacing:2px; }
+  .entry-note { font-size:0.73rem; color:rgba(255,184,0,0.6); margin-top:2px; letter-spacing:1px; }
+
+  /* SUCCESS */
+  .success-msg { display:none; text-align:center; padding:48px; animation:fadeIn 0.5s ease; }
+  .success-msg.show { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+  .success-icon { width:80px; height:80px; border-radius:50%; background:rgba(0,230,118,0.1); border:2px solid var(--success); display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-size:2.5rem; }
+  .success-msg h2 { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:3px; color:var(--success); margin-bottom:12px; }
+  .success-msg p { color:var(--gray); font-size:1.1rem; margin-bottom:24px; }
+  .success-id { background:var(--dark); border:1px solid rgba(0,230,118,0.2); border-radius:3px; padding:12px 20px; font-size:0.9rem; color:var(--success); letter-spacing:2px; }
+
+  /* FOOTER */
+  footer { background:var(--dark); border-top:1px solid rgba(255,255,255,0.05); padding:40px 5%; text-align:center; }
+  .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:4px; color:var(--fire); margin-bottom:20px; display:block; }
+  .footer-links { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; margin-bottom:24px; }
+  .footer-links a { color:var(--gray); text-decoration:none; font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--fire); }
+  .footer-copy { color:rgba(255,255,255,0.2); font-size:0.8rem; letter-spacing:1px; }
+
+  /* ADMIN */
+  .admin-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9000; align-items:center; justify-content:center; padding:20px; }
+  .admin-modal.open { display:flex; }
+  .admin-panel { background:var(--dark3); border:1px solid rgba(255,69,0,0.3); border-radius:6px; padding:40px; width:100%; max-width:500px; position:relative; }
+  .admin-panel.dashboard { max-width:980px; max-height:90vh; overflow-y:auto; }
+  .admin-close { position:absolute; top:16px; right:16px; background:none; border:none; color:var(--gray); font-size:1.5rem; cursor:pointer; transition:color 0.2s; }
+  .admin-close:hover { color:var(--fire); }
+  .admin-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:4px; color:var(--fire); margin-bottom:8px; }
+  .admin-subtitle { color:var(--gray); font-size:0.85rem; letter-spacing:2px; margin-bottom:32px; }
+  .admin-login-err { background:rgba(255,23,68,0.1); border:1px solid rgba(255,23,68,0.3); border-radius:3px; padding:12px 16px; color:var(--danger); font-size:0.9rem; margin-bottom:16px; display:none; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; font-size:0.85rem; }
+  thead th { background:rgba(255,69,0,0.1); border:1px solid rgba(255,69,0,0.2); padding:10px 14px; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--fire); text-align:left; }
+  tbody td { border:1px solid rgba(255,255,255,0.05); padding:12px 14px; color:var(--light); vertical-align:top; }
+  tbody tr:hover { background:rgba(255,69,0,0.05); }
+  .empty-state { text-align:center; padding:60px 20px; color:var(--gray); }
+  .empty-state-icon { font-size:3rem; margin-bottom:12px; }
+  .loader { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:white; border-radius:50%; animation:spin 0.6s linear infinite; margin-right:8px; vertical-align:middle; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .toast { position:fixed; bottom:30px; right:30px; background:var(--dark4); border:1px solid rgba(255,69,0,0.4); border-radius:4px; padding:16px 24px; color:var(--light); font-size:0.9rem; z-index:9999; transform:translateY(100px); opacity:0; transition:all 0.3s; }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  @media (max-width:768px) {
+    nav ul { display:none; }
+    .nav-toggle { display:block; }
+    .form-box { padding:28px 20px; }
+    .player-row { grid-template-columns:1fr; gap:0; }
+    .player-row .form-group { margin-bottom:12px; }
+    .admin-panel { padding:24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">BLAZE<span>CUP</span></div>
+  <ul>
+    <li><a href="#tournament">Tournament</a></li>
+    <li><a href="#register">Register</a></li>
+    <li><a href="#" class="nav-cta" onclick="openAdmin(event)">Admin</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 2025 · Squad Tournament</div>
+    <h1>BLAZE<span class="fire-text">CUP</span></h1>
+    <p class="hero-sub">Free Fire · Battle Royale · Squad Tournament</p>
+    <div class="hero-buttons">
+      <a href="#register" class="btn-primary">⚔ Register Now</a>
+      <a href="#tournament" class="btn-secondary">View Details</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stat-card">
+    <div class="stat-num">4 VS 4</div>
+    <div class="stat-label">Squad Mode</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">FREE</div>
+    <div class="stat-label">Entry</div>
+  </div>
+</section>
+
+<!-- TOURNAMENT INFO -->
+<section class="info-section" id="tournament">
+  <div class="section-header">
+    <span class="section-tag">Tournament Details</span>
+    <h2 class="section-title">Everything You Need to Know</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-icon">🎮</div>
+      <h3>Game Mode</h3>
+      <p>Free Fire Battle Royale<br>4 vs 4 Squad Mode<br>Classic Match</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📋</div>
+      <h3>Rules</h3>
+      <p>No hacks or cheats allowed<br>Must join room on time<br>Decisions of admin are final</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💬</div>
+      <h3>How It Works</h3>
+      <p>Register your squad below → Receive Room ID → Compete → Winner announced live</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="register-section" id="register">
+  <div class="register-container">
+    <div class="section-header">
+      <span class="section-tag">Step Into The Arena</span>
+      <h2 class="section-title">Register Your Squad</h2>
+    </div>
+
+    <div class="form-box">
+
+      <!-- Success Message -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✓</div>
+        <h2>Registration Completed</h2>
+        <p>Thank You for Registering!<br>We'll send your Room ID before the match.</p>
+        <div class="success-id" id="successTeamDisplay">Team: —</div>
+        <br>
+        <button class="btn-primary" onclick="hideSuccess()" style="font-size:1rem;padding:14px 32px;">Register Another</button>
+      </div>
+
+      <!-- Form -->
+      <div id="regForm">
+
+        <!-- Entry Fee -->
+        <div class="entry-fee-box">
+          <div>
+            <div class="entry-fee-label">Entry Fee</div>
+            <div class="entry-note">Free entry — limited slots</div>
+          </div>
+          <div class="entry-fee-amount">FREE</div>
+        </div>
+
+        <!-- Team Name -->
+        <div class="form-group">
+          <label for="teamName">Team Name *</label>
+          <input type="text" id="teamName" placeholder="Enter your team name" autocomplete="off">
+          <div class="field-error" id="teamNameErr">Please enter your team name</div>
+        </div>
+
+        <!-- Mobile -->
+        <div class="form-group">
+          <label for="mobile">Contact Mobile Number *</label>
+          <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" autocomplete="off">
+          <div class="field-error" id="mobileErr">Enter a valid 10-digit mobile number</div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Player 1 -->
+        <div class="form-section-label">👤 Player 1 <span>CAPTAIN</span></div>
+        <div class="player-row">
+          <div class="form-group">
+            <label for="p1name">Player Name *</label>
+            <input type="text" id="p1name" placeholder="Player 1 name" autocomplete="off">
+            <div class="field-error" id="p1nameErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="p1id">Free Fire ID *</label>
+            <input type="text" id="p1id" placeholder="FF UID" autocomplete="off">
+            <div class="field-error" id="p1idErr">Required</div>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Player 2 -->
+        <div class="form-section-label">👤 Player 2</div>
+        <div class="player-row">
+          <div class="form-group">
+            <label for="p2name">Player Name *</label>
+            <input type="text" id="p2name" placeholder="Player 2 name" autocomplete="off">
+            <div class="field-error" id="p2nameErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="p2id">Free Fire ID *</label>
+            <input type="text" id="p2id" placeholder="FF UID" autocomplete="off">
+            <div class="field-error" id="p2idErr">Required</div>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Player 3 -->
+        <div class="form-section-label">👤 Player 3</div>
+        <div class="player-row">
+          <div class="form-group">
+            <label for="p3name">Player Name *</label>
+            <input type="text" id="p3name" placeholder="Player 3 name" autocomplete="off">
+            <div class="field-error" id="p3nameErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="p3id">Free Fire ID *</label>
+            <input type="text" id="p3id" placeholder="FF UID" autocomplete="off">
+            <div class="field-error" id="p3idErr">Required</div>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Player 4 -->
+        <div class="form-section-label">👤 Player 4</div>
+        <div class="player-row">
+          <div class="form-group">
+            <label for="p4name">Player Name *</label>
+            <input type="text" id="p4name" placeholder="Player 4 name" autocomplete="off">
+            <div class="field-error" id="p4nameErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="p4id">Free Fire ID *</label>
+            <input type="text" id="p4id" placeholder="FF UID" autocomplete="off">
+            <div class="field-error" id="p4idErr">Required</div>
+          </div>
+        </div>
+
+        <hr class="form-divider">
+
+        <!-- Player 5 -->
+        <div class="form-section-label">👤 Player 5 <span style="background:var(--gray);">OPTIONAL</span></div>
+        <div class="player-row">
+          <div class="form-group">
+            <label for="p5name">Player Name</label>
+            <input type="text" id="p5name" placeholder="Player 5 name (optional)" autocomplete="off">
+            <div class="field-error" id="p5nameErr">Required if FF ID is entered</div>
+          </div>
+          <div class="form-group">
+            <label for="p5id">Free Fire ID</label>
+            <input type="text" id="p5id" placeholder="FF UID (optional)" autocomplete="off">
+            <div class="field-error" id="p5idErr">Required if name is entered</div>
+          </div>
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="handleRegister()">⚔ REGISTER SQUAD</button>
+        <p class="form-note">🔒 Your data is safe. Only admin can view registrations.</p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">BLAZE CUP</span>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#tournament">Tournament</a>
+    <a href="#register">Register</a>
+    <a href="#" onclick="openAdmin(event)">Admin Portal</a>
+  </div>
+  <p class="footer-copy">© 2025 BLAZE CUP. All Rights Reserved. Free Fire is a trademark of Garena.</p>
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="admin-modal" id="adminModal">
+  <div class="admin-panel" id="adminLoginPanel">
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+    <div class="admin-title">Admin Portal</div>
+    <p class="admin-subtitle">AUTHORIZED PERSONNEL ONLY</p>
+    <div class="admin-login-err" id="loginErr">Invalid credentials. Access denied.</div>
+    <div class="form-group">
+      <label>Admin Email</label>
+      <input type="email" id="adminEmail" placeholder="admin@blazecup.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="submit-btn" onclick="doLogin()">Login</button>
+  </div>
+
+  <div class="admin-panel dashboard" id="adminDashboard" style="display:none;">
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <div class="admin-title" style="margin-bottom:0;">Dashboard</div>
+        <p style="color:var(--gray);font-size:0.8rem;letter-spacing:2px;">REGISTERED SQUADS</p>
+      </div>
+      <button onclick="doLogout()" style="background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.3);color:var(--danger);padding:10px 20px;border-radius:3px;cursor:pointer;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:1px;">Logout</button>
+    </div>
+    <div id="dashboardContent"><div class="empty-state"><div class="loader"></div> Loading...</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════
+const CONFIG = {
+  API_URL: null, // Set to your Render backend URL e.g. 'https://your-api.onrender.com/api'
+  ADMIN_EMAIL: 'admin@blazecup.com',
+  ADMIN_PASS: 'BlazeCup@2025',
+};
+
+// ═══════════════════════════════════════════
+// LOCAL STORAGE DEMO MODE
+// ═══════════════════════════════════════════
+function getRegistrations() {
+  try { return JSON.parse(localStorage.getItem('ff_squads') || '[]'); } catch { return []; }
+}
+
+function saveRegistration(data) {
+  const list = getRegistrations();
+  // Check duplicate FF IDs across all registered players
+  const allIds = list.flatMap(r => r.players.map(p => p.ffId));
+  const newIds = data.players.map(p => p.ffId);
+  const dup = newIds.find(id => allIds.includes(id));
+  if (dup) return { ok:false, error:`Free Fire ID "${dup}" is already registered!` };
+  list.push({ ...data, id:Date.now(), time:new Date().toISOString() });
+  localStorage.setItem('ff_squads', JSON.stringify(list));
+  return { ok:true };
+}
+
+// ═══════════════════════════════════════════
+// REGISTRATION
+// ═══════════════════════════════════════════
+function val(id) { return document.getElementById(id).value.trim(); }
+function setErr(id, msg) {
+  const el = document.getElementById(id);
+  if (msg) { el.textContent = msg; el.classList.add('show'); document.getElementById(id.replace('Err','')).classList.add('error'); }
+  else { el.classList.remove('show'); }
+}
+function clearErr(id) {
+  document.getElementById(id+'Err').classList.remove('show');
+  document.getElementById(id).classList.remove('error','success');
+}
+function markOk(id) { document.getElementById(id).classList.add('success'); document.getElementById(id).classList.remove('error'); }
+
+async function handleRegister() {
+  // Clear all errors
+  ['teamName','mobile','p1name','p1id','p2name','p2id','p3name','p3id','p4name','p4id','p5name','p5id'].forEach(clearErr);
+
+  let valid = true;
+
+  const teamName = val('teamName');
+  const mobile   = val('mobile');
+  const players  = [
+    { name: val('p1name'), ffId: val('p1id') },
+    { name: val('p2name'), ffId: val('p2id') },
+    { name: val('p3name'), ffId: val('p3id') },
+    { name: val('p4name'), ffId: val('p4id') },
+  ];
+
+  // Add player 5 only if both fields are filled
+  if (p5name && p5id) players.push({ name: p5name, ffId: p5id });
+
+  if (!teamName || teamName.length < 2) { setErr('teamNameErr', 'Please enter your team name'); valid = false; }
+  else markOk('teamName');
+
+  if (!/^[6-9]\d{9}$/.test(mobile)) { setErr('mobileErr', 'Enter a valid 10-digit mobile number'); valid = false; }
+  else markOk('mobile');
+
+  players.forEach((p, i) => {
+    const n = i + 1;
+    if (!p.name) { setErr(`p${n}nameErr`, 'Player name required'); valid = false; }
+    else markOk(`p${n}name`);
+    if (!p.ffId) { setErr(`p${n}idErr`, 'Free Fire ID required'); valid = false; }
+    else markOk(`p${n}id`);
+  });
+
+  // Player 5 is optional — but if one field filled, both must be filled
+  const p5name = val('p5name');
+  const p5id   = val('p5id');
+  if (p5name && !p5id) { setErr('p5idErr', 'Required if name is entered'); valid = false; }
+  if (p5id && !p5name) { setErr('p5nameErr', 'Required if FF ID is entered'); valid = false; }
+  if (p5name && p5id) { markOk('p5name'); markOk('p5id'); }
+
+  // Check duplicate FF IDs within same squad
+  const ids = players.map(p => p.ffId).filter(Boolean);
+  const uniqueIds = new Set(ids);
+  if (uniqueIds.size !== ids.length) {
+    showToast('❌ Duplicate Free Fire IDs within squad!');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span> REGISTERING...';
+
+  const data = { teamName, mobile, players };
+
+  try {
+    let result;
+    if (CONFIG.API_URL) {
+      const res = await fetch(`${CONFIG.API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      result = await res.json();
+    } else {
+      await new Promise(r => setTimeout(r, 1000));
+      result = saveRegistration(data);
+    }
+
+    if (result.ok || result.success) {
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('successTeamDisplay').textContent = `Team: ${teamName}`;
+      document.getElementById('successMsg').classList.add('show');
+      showToast('✅ Squad Registered Successfully!');
+    } else {
+      showToast('❌ ' + (result.error || 'Registration failed. Try again.'));
+    }
+  } catch { showToast('❌ Network error. Please try again.'); }
+
+  btn.disabled = false;
+  btn.innerHTML = '⚔ REGISTER SQUAD';
+}
+
+function hideSuccess() {
+  document.getElementById('successMsg').classList.remove('show');
+  document.getElementById('regForm').style.display = 'block';
+  ['teamName','mobile','p1name','p1id','p2name','p2id','p3name','p3id','p4name','p4id','p5name','p5id'].forEach(id => {
+    document.getElementById(id).value = '';
+    document.getElementById(id).classList.remove('error','success');
+  });
+}
+
+// ═══════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════
+let isAdminLoggedIn = false;
+
+function openAdmin(e) { e?.preventDefault(); document.getElementById('adminModal').classList.add('open'); if(isAdminLoggedIn) showDashboard(); else showLoginPanel(); }
+function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+function showLoginPanel() { document.getElementById('adminLoginPanel').style.display='block'; document.getElementById('adminDashboard').style.display='none'; }
+
+function doLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const pass  = document.getElementById('adminPass').value;
+  if (email === CONFIG.ADMIN_EMAIL && pass === CONFIG.ADMIN_PASS) {
+    isAdminLoggedIn = true;
+    document.getElementById('loginErr').style.display = 'none';
+    showDashboard();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function doLogout() { isAdminLoggedIn=false; document.getElementById('adminEmail').value=''; document.getElementById('adminPass').value=''; showLoginPanel(); }
+
+async function showDashboard() {
+  document.getElementById('adminLoginPanel').style.display = 'none';
+  document.getElementById('adminDashboard').style.display = 'block';
+  document.getElementById('dashboardContent').innerHTML = '<div class="empty-state"><div class="loader"></div> Loading squads...</div>';
+  try {
+    let registrations;
+    if (CONFIG.API_URL) {
+      const res = await fetch(`${CONFIG.API_URL}/admin/registrations`, { headers:{'x-admin-key': CONFIG.ADMIN_PASS} });
+      registrations = (await res.json()).registrations || [];
+    } else {
+      await new Promise(r => setTimeout(r, 600));
+      registrations = getRegistrations();
+    }
+    renderDashboard(registrations);
+  } catch { document.getElementById('dashboardContent').innerHTML = '<div class="empty-state"><p>Failed to load data.</p></div>'; }
+}
+
+function renderDashboard(registrations) {
+  const count = registrations.length;
+  let html = `
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+      <div style="background:var(--dark);border:1px solid rgba(255,69,0,0.2);border-radius:4px;padding:20px 28px;flex:1;min-width:120px;">
+        <div style="font-size:2rem;font-family:'Bebas Neue',sans-serif;color:var(--fire);">${count}</div>
+        <div style="font-size:0.75rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;">Squads</div>
+      </div>
+      <div style="background:var(--dark);border:1px solid rgba(255,69,0,0.2);border-radius:4px;padding:20px 28px;flex:1;min-width:120px;">
+        <div style="font-size:2rem;font-family:'Bebas Neue',sans-serif;color:var(--gold);">${count * 4}</div>
+        <div style="font-size:0.75rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase;">Total Players</div>
+      </div>
+    </div>`;
+
+  if (count === 0) {
+    html += '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No squads registered yet.</p></div>';
+  } else {
+    html += `<table>
+      <thead><tr>
+        <th>#</th><th>Team</th><th>Mobile</th>
+        <th>Player 1</th><th>FF ID 1</th>
+        <th>Player 2</th><th>FF ID 2</th>
+        <th>Player 3</th><th>FF ID 3</th>
+        <th>Player 4</th><th>FF ID 4</th>
+        <th>Player 5</th><th>FF ID 5</th>
+        <th>Registered At</th>
+      </tr></thead>
+      <tbody>
+        ${registrations.map((r, i) => `
+          <tr>
+            <td>${i+1}</td>
+            <td><strong style="color:var(--fire)">${esc(r.teamName)}</strong></td>
+            <td>${esc(r.mobile)}</td>
+            ${r.players.map(p => `<td>${esc(p.name)}</td><td><code style="color:var(--fire-bright);font-size:0.8rem;">${esc(p.ffId)}</code></td>`).join('')}
+            <td style="color:var(--gray);font-size:0.78rem;white-space:nowrap;">${new Date(r.time||r.createdAt).toLocaleString('en-IN')}</td>
+          </tr>`).join('')}
+      </tbody></table>`;
+  }
+  document.getElementById('dashboardContent').innerHTML = html;
+}
+
+function esc(str) { return String(str||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3500); }
+function toggleNav() { const ul=document.querySelector('nav ul'); const open=ul.style.display==='flex'; ul.style.display=open?'none':'flex'; ul.style.flexDirection='column'; ul.style.position='absolute'; ul.style.top='60px'; ul.style.left='0'; ul.style.right='0'; ul.style.background='var(--dark2)'; ul.style.padding='20px'; ul.style.gap='16px'; }
+document.getElementById('adminModal').addEventListener('click', function(e) { if(e.target===this) closeAdmin(); });
+document.getElementById('mobile').addEventListener('input', function() { this.value=this.value.replace(/\D/g,'').slice(0,10); });
+</script>
+</body>
+</html>
